@@ -1,0 +1,16 @@
+model Vehicle {
+  id             String        @id @default(uuid())
+  junctionId     String
+  vehicleId      String
+  vehicleType    VehicleType
+  direction      Direction
+  status         VehicleStatus @default(WAITING)
+  lastSequenceNo Int
+  arrivedAt      DateTime      @default(now())
+  clearedAt      DateTime?
+
+  junction Junction @relation(fields: [junctionId], references: [id], onDelete: Cascade)
+
+  @@unique([junctionId, vehicleId])
+  @@index([junctionId, direction, status])
+}

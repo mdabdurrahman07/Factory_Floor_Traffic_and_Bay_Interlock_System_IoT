@@ -1,0 +1,19 @@
+model JunctionState {
+  id         String       @id @default(uuid())
+  junctionId String       @unique
+  mode       JunctionMode @default(AUTOMATIC)
+
+  desiredSignals Json
+  actualSignals  Json
+
+  transitionPhase  TransitionPhase @default(IDLE)
+  activeDirection  Direction?
+  transitionEndsAt DateTime?
+
+  controllerStatus String @default("ONLINE")
+  version          Int    @default(0)
+
+  updatedAt DateTime @updatedAt
+
+  junction Junction @relation(fields: [junctionId], references: [id], onDelete: Cascade)
+}

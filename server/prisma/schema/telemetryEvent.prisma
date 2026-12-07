@@ -1,0 +1,16 @@
+model TelemetryEvent {
+  id          String      @id @default(uuid())
+  eventId     String      @unique
+  junctionId  String
+  vehicleId   String
+  eventType   EventType
+  vehicleType VehicleType
+  direction   Direction
+  sequenceNo  Int
+  occurredAt  DateTime
+  createdAt   DateTime    @default(now())
+
+  junction Junction @relation(fields: [junctionId], references: [id], onDelete: Cascade)
+
+  @@index([junctionId, createdAt])
+}

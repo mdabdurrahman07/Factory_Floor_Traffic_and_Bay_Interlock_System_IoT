@@ -1,0 +1,43 @@
+enum Direction {
+  NORTH
+  SOUTH
+  EAST
+  WEST
+}
+
+enum VehicleType {
+  EMERGENCY
+  TRUCK
+  FORKLIFT
+  EMPLOYEE_VEHICLE
+}
+
+enum VehicleStatus {
+  WAITING
+  CLEARED
+}
+
+enum EventType {
+  VEHICLE_ARRIVED
+  VEHICLE_CLEARED
+}
+
+enum JunctionMode {
+  AUTOMATIC
+  MANUAL
+  EMERGENCY
+  DEGRADED
+  FAIL_SAFE
+}
+
+enum Signal {
+  RED
+  YELLOW
+  GREEN
+}
+
+enum TransitionPhase {
+  IDLE
+  YELLOW
+  ALL_RED
+}

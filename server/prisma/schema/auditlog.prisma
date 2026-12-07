@@ -1,0 +1,11 @@
+model AuditLog {
+  id         String   @id @default(uuid())
+  junctionId String
+  action     String
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  junction Junction @relation(fields: [junctionId], references: [id], onDelete: Cascade)
+
+  @@index([junctionId, createdAt])
+}
