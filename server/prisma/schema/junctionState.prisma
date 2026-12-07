@@ -10,8 +10,10 @@ model JunctionState {
   activeDirection  Direction?
   transitionEndsAt DateTime?
 
-  controllerStatus String @default("ONLINE")
-  version          Int    @default(0)
+  controllerStatus      String  @default("ONLINE")
+  version               Int     @default(0)
+  pendingCommandId      String?
+  pendingCommandSignals Json?
 
   updatedAt DateTime @updatedAt
 
