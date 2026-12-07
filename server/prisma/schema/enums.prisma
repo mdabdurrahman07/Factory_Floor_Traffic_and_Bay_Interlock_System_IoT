@@ -40,4 +40,5 @@ enum TransitionPhase {
   IDLE
   YELLOW
   ALL_RED
+  GREEN
 }

@@ -7,7 +7,7 @@ import {
   type SignalMap,
 } from "./safety";
 
-export type Phase = "IDLE" | "YELLOW" | "ALL_RED";
+export type Phase = "IDLE" | "YELLOW" | "ALL_RED" | "GREEN";
 
 export interface JunctionMachineState {
   desiredSignals: SignalMap;
@@ -73,9 +73,7 @@ export const startTransition = (
     desiredSignals: yellowSignals,
     phase: "YELLOW",
     activeDirection: target,
-    transitionEndsAt: new Date(
-      now.getTime() + YELLOW_DURATION_MS
-    ),
+    transitionEndsAt: null,
   };
 };
 
@@ -92,9 +90,7 @@ export const advanceTransition = (
       ...state,
       desiredSignals: createAllRedSignals(),
       phase: "ALL_RED",
-      transitionEndsAt: new Date(
-        now.getTime() + ALL_RED_DURATION_MS
-      ),
+      transitionEndsAt: null,
     };
   }
 
@@ -114,8 +110,7 @@ export const advanceTransition = (
     return {
       ...state,
       desiredSignals: signals,
-      phase: "IDLE",
-      activeDirection: null,
+      phase: "GREEN",
       transitionEndsAt: null,
     };
   }
